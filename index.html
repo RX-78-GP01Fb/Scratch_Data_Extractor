@@ -20,10 +20,10 @@
     <div class="win-titlebar flex justify-between items-center px-1 py-0.5">
       <div class="flex items-center gap-1.5 text-xs font-bold text-white">
         <i class="fa-solid fa-compact-disc text-amber-300"></i>
-        <span id="windowTitleText">Scratch Data Extractor</span>
+        <span>Scratch Data Extractor</span>
       </div>
       <div class="flex items-center gap-1">
-        <button class="win-title-btn" onclick="alert('Scratch Data Extractor v2.0 (Studio & Account)')">?</button>
+        <button class="win-title-btn" onclick="alert('Scratch Data Extractor v1.0')">?</button>
         <button class="win-title-btn" onclick="location.reload()">_</button>
         <button class="win-title-btn" onclick="if(confirm('ページをリロードしますか？')) location.reload()">×</button>
       </div>
@@ -31,11 +31,11 @@
 
     <!-- メニューバー -->
     <div class="flex items-center gap-3 px-2 py-1 bg-[#c0c0c0] border-b border-[#808080] text-xs">
-      <span class="hover:bg-[#000080] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="document.getElementById('targetInput').focus()">ファイル(F)</span>
-      <span class="hover:bg-[#000080] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="handleMenuExport()">データ出力(E)</span>
+      <span class="hover:bg-[#000080] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="document.getElementById('studioIdInput').focus()">ファイル(F)</span>
+      <span class="hover:bg-[#000080] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="downloadCombinedCsv()">データ出力(E)</span>
       <span class="hover:bg-[#000080] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="openFindExpress()">検索(S)</span>
       <span class="hover:bg-[#000080] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="resetForm()">クリア(C)</span>
-      <span class="hover:bg-[#000080] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="alert('ヘルプ: モード（スタジオ／アカウント）を選び、ID・ユーザー名またはURLを入力して一括取得ボタンを押してください。')">ヘルプ(H)</span>
+      <span class="hover:bg-[#000080] hover:text-white px-1.5 py-0.5 cursor-pointer" onclick="alert('ヘルプ: スタジオIDを入力して一括取得ボタンを押してください。')">ヘルプ(H)</span>
     </div>
 
     <!-- メインコンテンツ領域 -->
@@ -43,47 +43,21 @@
       
       <!-- 設定フィールドセット -->
       <fieldset class="win-outset p-3 relative">
-        <legend class="text-xs font-bold px-1 bg-[#c0c0c0] -top-2.5 left-2 absolute">抽出対象と設定</legend>
+        <legend class="text-xs font-bold px-1 bg-[#c0c0c0] -top-2.5 left-2 absolute">スタジオ指定と設定</legend>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center mt-1">
-          <!-- モード切替 + 入力欄 -->
-          <div class="lg:col-span-5 flex flex-col gap-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <label for="targetInput" id="targetInputLabel" class="text-xs font-bold">スタジオID または URL:</label>
-              <div class="flex items-center gap-3 text-xs bg-[#c0c0c0] px-2 py-0.5 border border-gray-400">
-                <label class="flex items-center gap-1 cursor-pointer">
-                  <input type="radio" name="extractMode" value="studio" checked onchange="setMode('studio')" class="accent-[#000080]">
-                  <span class="font-bold">スタジオ</span>
-                </label>
-                <label class="flex items-center gap-1 cursor-pointer">
-                  <input type="radio" name="extractMode" value="user" onchange="setMode('user')" class="accent-[#000080]">
-                  <span class="font-bold">アカウント</span>
-                </label>
-              </div>
-            </div>
+          <div class="lg:col-span-6 flex flex-col gap-1">
+            <label for="studioIdInput" class="text-xs font-bold">スタジオID または URL:</label>
             <div class="flex gap-2">
-              <input type="text" id="targetInput" placeholder="例: 32832822 または URL" class="win-inset flex-1 px-2 py-1 text-xs outline-none focus:bg-yellow-50 font-mono">
-              <button class="win-btn px-3 py-1 text-xs" onclick="document.getElementById('targetInput').value=''">消去</button>
+              <input type="text" id="studioIdInput" placeholder="例: 32832822" class="win-inset flex-1 px-2 py-1 text-xs outline-none focus:bg-yellow-50 font-mono">
+              <button class="win-btn px-3 py-1 text-xs" onclick="document.getElementById('studioIdInput').value=''">消去</button>
             </div>
           </div>
-
-          <!-- チェックボックス（スタジオ用） -->
-          <div id="studioOptionsBox" class="lg:col-span-5 flex flex-wrap gap-x-3 gap-y-1 bg-[#c0c0c0] p-1.5 border border-gray-400 text-xs">
+          <div class="lg:col-span-4 flex flex-wrap gap-x-3 gap-y-1 bg-[#c0c0c0] p-1.5 border border-gray-400 text-xs">
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkProjects" checked class="accent-[#000080]"><span>プロジェクト</span></label>
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkComments" checked class="accent-[#000080]"><span>コメント</span></label>
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkMembers" checked class="accent-[#000080]"><span>メンバー</span></label>
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkActivity" checked class="accent-[#000080]"><span>活動ログ</span></label>
           </div>
-
-          <!-- チェックボックス（アカウント用） -->
-          <div id="userOptionsBox" class="lg:col-span-5 hidden flex-wrap gap-x-3 gap-y-1 bg-[#c0c0c0] p-1.5 border border-gray-400 text-xs">
-            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkUserProjects" checked class="accent-[#000080]"><span>共有作品</span></label>
-            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkUserFavorites" checked class="accent-[#000080]"><span>お気に入り</span></label>
-            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkUserFollowers" checked class="accent-[#000080]"><span>フォロワー</span></label>
-            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkUserFollowing" checked class="accent-[#000080]"><span>フォロー中</span></label>
-            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkUserStudios" checked class="accent-[#000080]"><span>所属スタジオ</span></label>
-          </div>
-
-          <!-- 実行・中止ボタン -->
           <div class="lg:col-span-2 flex gap-1">
             <button id="fetchBtn" class="win-btn w-full py-2 text-xs font-bold flex items-center justify-center gap-1" onclick="startExtraction()">
               <i class="fa-solid fa-play text-green-700"></i><span>一括取得</span>
@@ -109,7 +83,7 @@
         <div class="text-xs font-bold flex items-center gap-1">
           <i class="fa-solid fa-database text-blue-800"></i>
           <span>抽出データ表示</span>
-          <span id="targetBadge" class="bg-white px-2 py-0.5 border border-gray-500 font-mono text-[10px] hidden"></span>
+          <span id="studioBadge" class="bg-white px-2 py-0.5 border border-gray-500 font-mono text-[10px] hidden"></span>
         </div>
         <div class="flex items-center gap-1 text-xs">
           <button id="btnExportJson" class="win-btn px-2 py-1" disabled onclick="downloadJson()"><i class="fa-solid fa-file-code"></i> JSON保存</button>
@@ -121,27 +95,19 @@
 
       <!-- タブ＆表示コンテンツ領域 -->
       <div class="flex-1 flex flex-col min-h-0">
-        <div class="flex items-end px-1 overflow-x-auto" id="tabHeaderGroup">
+        <div class="flex items-end px-1" id="tabHeaderGroup">
           <button class="win-tab-btn active" onclick="switchTab('summary')" id="tab-summary">概要</button>
-          <!-- スタジオ用タブ -->
-          <button class="win-tab-btn studio-tab" onclick="switchTab('projects')" id="tab-projects">プロジェクト (0)</button>
-          <button class="win-tab-btn studio-tab" onclick="switchTab('comments')" id="tab-comments">コメント (0)</button>
-          <button class="win-tab-btn studio-tab" onclick="switchTab('members')" id="tab-members">メンバー (0)</button>
-          <button class="win-tab-btn studio-tab" onclick="switchTab('activity')" id="tab-activity">活動内容 (0)</button>
-          <!-- アカウント用タブ -->
-          <button class="win-tab-btn user-tab hidden" onclick="switchTab('user-projects')" id="tab-user-projects">共有作品 (0)</button>
-          <button class="win-tab-btn user-tab hidden" onclick="switchTab('user-favorites')" id="tab-user-favorites">お気に入り (0)</button>
-          <button class="win-tab-btn user-tab hidden" onclick="switchTab('user-followers')" id="tab-user-followers">フォロワー (0)</button>
-          <button class="win-tab-btn user-tab hidden" onclick="switchTab('user-following')" id="tab-user-following">フォロー中 (0)</button>
-          <button class="win-tab-btn user-tab hidden" onclick="switchTab('user-studios')" id="tab-user-studios">スタジオ (0)</button>
+          <button class="win-tab-btn" onclick="switchTab('projects')" id="tab-projects">プロジェクト (0)</button>
+          <button class="win-tab-btn" onclick="switchTab('comments')" id="tab-comments">コメント (0)</button>
+          <button class="win-tab-btn" onclick="switchTab('members')" id="tab-members">メンバー (0)</button>
+          <button class="win-tab-btn" onclick="switchTab('activity')" id="tab-activity">活動内容 (0)</button>
         </div>
         
         <div class="win-inset flex-1 p-2 overflow-auto bg-white min-h-0">
           
           <!-- 概要タブ -->
           <div id="view-summary" class="tab-view space-y-3 text-xs h-full flex flex-col min-h-0">
-            <!-- スタジオ統計 -->
-            <div id="summaryStudioStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div class="win-inset-panel p-2">
                 <div>プロジェクト数:</div>
                 <div id="statProjects" class="text-lg font-bold text-blue-900 font-mono">0</div>
@@ -160,32 +126,8 @@
               </div>
             </div>
 
-            <!-- アカウント統計 -->
-            <div id="summaryUserStats" class="hidden grid-cols-2 sm:grid-cols-5 gap-2">
-              <div class="win-inset-panel p-2">
-                <div>共有作品:</div>
-                <div id="statUserProjects" class="text-lg font-bold text-blue-900 font-mono">0</div>
-              </div>
-              <div class="win-inset-panel p-2">
-                <div>お気に入り:</div>
-                <div id="statUserFavorites" class="text-lg font-bold text-amber-700 font-mono">0</div>
-              </div>
-              <div class="win-inset-panel p-2">
-                <div>フォロワー:</div>
-                <div id="statUserFollowers" class="text-lg font-bold text-purple-900 font-mono">0</div>
-              </div>
-              <div class="win-inset-panel p-2">
-                <div>フォロー中:</div>
-                <div id="statUserFollowing" class="text-lg font-bold text-teal-900 font-mono">0</div>
-              </div>
-              <div class="win-inset-panel p-2">
-                <div>所属スタジオ:</div>
-                <div id="statUserStudios" class="text-lg font-bold text-green-900 font-mono">0</div>
-              </div>
-            </div>
-
             <!-- スタジオ詳細カード -->
-            <div id="summaryStudioDetail" class="win-outset p-3 space-y-2 flex-1 flex flex-col min-h-0">
+            <div class="win-outset p-3 space-y-2 flex-1 flex flex-col min-h-0">
               <h3 class="font-bold border-b border-gray-400 pb-1">スタジオ詳細情報</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono">
                 <div><b>タイトル:</b> <span id="metaTitle">-</span></div>
@@ -198,32 +140,9 @@
                 <div id="metaDesc" class="win-inset p-2 mt-1 whitespace-pre-wrap flex-1 overflow-y-auto font-sans bg-gray-50">-</div>
               </div>
             </div>
-
-            <!-- アカウント詳細カード -->
-            <div id="summaryUserDetail" class="hidden win-outset p-3 space-y-2 flex-1 flex flex-col min-h-0">
-              <h3 class="font-bold border-b border-gray-400 pb-1">アカウント詳細情報</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono">
-                <div><b>ユーザー名:</b> <span id="userMetaName">-</span></div>
-                <div><b>ユーザーID:</b> <span id="userMetaId">-</span></div>
-                <div><b>登録日:</b> <span id="userMetaJoined">-</span></div>
-                <div><b>国/地域:</b> <span id="userMetaCountry">-</span></div>
-                <div><b>データ取得日時:</b> <span id="userMetaTime">-</span></div>
-                <div><b>Scratch Team:</b> <span id="userMetaTeam">-</span></div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 flex-1 min-h-0">
-                <div class="flex flex-col min-h-0">
-                  <b>私について (About me):</b>
-                  <div id="userMetaBio" class="win-inset p-2 mt-1 whitespace-pre-wrap flex-1 overflow-y-auto font-sans bg-gray-50">-</div>
-                </div>
-                <div class="flex flex-col min-h-0">
-                  <b>取り組んでいること (What I'm working on):</b>
-                  <div id="userMetaStatus" class="win-inset p-2 mt-1 whitespace-pre-wrap flex-1 overflow-y-auto font-sans bg-gray-50">-</div>
-                </div>
-              </div>
-            </div>
           </div>
 
-          <!-- プロジェクトタブ（スタジオ） -->
+          <!-- プロジェクトタブ -->
           <div id="view-projects" class="tab-view hidden space-y-2 h-full flex flex-col min-h-0">
             <div class="flex justify-between items-center text-xs">
               <span>登録プロジェクト一覧</span>
@@ -248,7 +167,7 @@
             </div>
           </div>
 
-          <!-- コメントタブ（スタジオ） -->
+          <!-- コメントタブ -->
           <div id="view-comments" class="tab-view hidden space-y-2 h-full flex flex-col min-h-0">
             <div class="flex justify-between items-center text-xs">
               <span>スタジオコメント一覧</span>
@@ -272,7 +191,7 @@
             </div>
           </div>
 
-          <!-- メンバータブ（スタジオ） -->
+          <!-- メンバータブ -->
           <div id="view-members" class="tab-view hidden space-y-2 h-full flex flex-col min-h-0">
             <div class="flex justify-between items-center text-xs">
               <span>所属メンバー</span>
@@ -294,7 +213,7 @@
             </div>
           </div>
 
-          <!-- 活動内容タブ（スタジオ） -->
+          <!-- 活動内容タブ -->
           <div id="view-activity" class="tab-view hidden space-y-2 h-full flex flex-col min-h-0">
             <div class="flex justify-between items-center text-xs">
               <span>アクティビティログ</span>
@@ -311,139 +230,6 @@
                   </tr>
                 </thead>
                 <tbody id="tableActivityBody">
-                  <tr>
-                    <td colspan="4" class="text-center text-gray-500 py-4">データなし</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- 共有作品タブ（アカウント） -->
-          <div id="view-user-projects" class="tab-view hidden space-y-2 h-full flex flex-col min-h-0">
-            <div class="flex justify-between items-center text-xs">
-              <span>共有プロジェクト一覧</span>
-              <button class="win-btn text-[10px] px-2 py-0.5" onclick="downloadSectionCsv('user_projects')">CSV出力</button>
-            </div>
-            <div class="win-inset overflow-auto flex-1 min-h-0">
-              <table class="w-full text-xs retro-table font-mono">
-                <thead>
-                  <tr>
-                    <th class="w-20">ID</th>
-                    <th>作品タイトル</th>
-                    <th class="w-16">参照</th>
-                    <th class="w-16">好き</th>
-                    <th class="w-16">お気</th>
-                    <th class="w-20 text-center">リンク</th>
-                  </tr>
-                </thead>
-                <tbody id="tableUserProjectsBody">
-                  <tr>
-                    <td colspan="6" class="text-center text-gray-500 py-4">データなし</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- お気に入りタブ（アカウント） -->
-          <div id="view-user-favorites" class="tab-view hidden space-y-2 h-full flex flex-col min-h-0">
-            <div class="flex justify-between items-center text-xs">
-              <span>お気に入りプロジェクト一覧</span>
-              <button class="win-btn text-[10px] px-2 py-0.5" onclick="downloadSectionCsv('user_favorites')">CSV出力</button>
-            </div>
-            <div class="win-inset overflow-auto flex-1 min-h-0">
-              <table class="w-full text-xs retro-table font-mono">
-                <thead>
-                  <tr>
-                    <th class="w-20">ID</th>
-                    <th>作品タイトル</th>
-                    <th class="w-32">制作者</th>
-                    <th class="w-20 text-center">リンク</th>
-                  </tr>
-                </thead>
-                <tbody id="tableUserFavoritesBody">
-                  <tr>
-                    <td colspan="4" class="text-center text-gray-500 py-4">データなし</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- フォロワータブ（アカウント） -->
-          <div id="view-user-followers" class="tab-view hidden space-y-2 h-full flex flex-col min-h-0">
-            <div class="flex justify-between items-center text-xs">
-              <span>フォロワー一覧</span>
-              <div class="flex gap-1">
-                <button class="win-btn text-[10px] px-2 py-0.5" onclick="downloadSectionTxt('user_followers')">TXT出力</button>
-                <button class="win-btn text-[10px] px-2 py-0.5" onclick="downloadSectionCsv('user_followers')">CSV出力</button>
-              </div>
-            </div>
-            <div class="win-inset overflow-auto flex-1 min-h-0">
-              <table class="w-full text-xs retro-table font-mono">
-                <thead>
-                  <tr>
-                    <th class="w-20">ID</th>
-                    <th>ユーザー名</th>
-                    <th class="w-32">国/地域</th>
-                    <th class="w-20 text-center">リンク</th>
-                  </tr>
-                </thead>
-                <tbody id="tableUserFollowersBody">
-                  <tr>
-                    <td colspan="4" class="text-center text-gray-500 py-4">データなし</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- フォロー中タブ（アカウント） -->
-          <div id="view-user-following" class="tab-view hidden space-y-2 h-full flex flex-col min-h-0">
-            <div class="flex justify-between items-center text-xs">
-              <span>フォロー中ユーザー一覧</span>
-              <div class="flex gap-1">
-                <button class="win-btn text-[10px] px-2 py-0.5" onclick="downloadSectionTxt('user_following')">TXT出力</button>
-                <button class="win-btn text-[10px] px-2 py-0.5" onclick="downloadSectionCsv('user_following')">CSV出力</button>
-              </div>
-            </div>
-            <div class="win-inset overflow-auto flex-1 min-h-0">
-              <table class="w-full text-xs retro-table font-mono">
-                <thead>
-                  <tr>
-                    <th class="w-20">ID</th>
-                    <th>ユーザー名</th>
-                    <th class="w-32">国/地域</th>
-                    <th class="w-20 text-center">リンク</th>
-                  </tr>
-                </thead>
-                <tbody id="tableUserFollowingBody">
-                  <tr>
-                    <td colspan="4" class="text-center text-gray-500 py-4">データなし</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- 所属スタジオタブ（アカウント） -->
-          <div id="view-user-studios" class="tab-view hidden space-y-2 h-full flex flex-col min-h-0">
-            <div class="flex justify-between items-center text-xs">
-              <span>キュレーション・所属スタジオ一覧</span>
-              <button class="win-btn text-[10px] px-2 py-0.5" onclick="downloadSectionCsv('user_studios')">CSV出力</button>
-            </div>
-            <div class="win-inset overflow-auto flex-1 min-h-0">
-              <table class="w-full text-xs retro-table font-mono">
-                <thead>
-                  <tr>
-                    <th class="w-20">ID</th>
-                    <th>スタジオ名</th>
-                    <th class="w-32">オーナー</th>
-                    <th class="w-20 text-center">リンク</th>
-                  </tr>
-                </thead>
-                <tbody id="tableUserStudiosBody">
                   <tr>
                     <td colspan="4" class="text-center text-gray-500 py-4">データなし</td>
                   </tr>
